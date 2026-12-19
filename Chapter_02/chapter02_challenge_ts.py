@@ -134,8 +134,9 @@ def remove_tail(df, drop_value=28):
     def remove_tail_values(group):
         return group.iloc[:-drop_value]
 
-    df_filter = (df_sorted.groupby('item_id')
-                 .apply(remove_tail_values, include_groups=True)
+    # Keep item_id in the result for the downstream item filter.
+    df_filter = (df_sorted.groupby('item_id')[list(df_sorted.columns)]
+                 .apply(remove_tail_values)
                  .reset_index(drop=True))
     return df_filter
 
